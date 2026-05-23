@@ -1,0 +1,269 @@
+:root{
+    --pink: #e84393;
+    --light-pink: #fce4ec;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    outline: none;
+    border: none;
+    text-decoration: none;
+    transition: .2s linear;
+}
+
+html{
+    font-size: 62.5%; 
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    overflow-x: hidden; 
+}
+
+body {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+/* bagian atas (logo rosa bakery) */
+header{
+     position: fixed;
+     top: 0; left: 0; right: 0;
+     background: #fff;
+     padding: 2.2rem 9%;
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     z-index: 1000;
+     box-shadow: 0 .5rem 1rem rgba(0,0,0,.2);
+}
+
+header .logo{
+    font-size: 3rem;
+    color: #333;
+    font-weight: bolder;
+}
+ 
+header .logo span{
+    color: var(--pink);
+}
+
+header .navbar a{
+    font-size: 2rem;
+    padding: 0 1.5rem;
+    color: #666;
+    text-decoration: none; /* Awalnya tidak ada garis bawah */
+    cursor: pointer;       /* Ubah kursor jadi tangan saat hover */
+}
+
+header .navbar a:hover{
+    color: var(--pink); /* Tampilkan garis bawah saat hover */
+}
+
+header .navbar a#cart-icon {
+    color: var(--pink);
+    font-size: 3rem;
+    margin-right: 15px;
+    transition: color 0.3s ease;
+}
+
+header .navbar a#cart-icon:hover{
+    color: var(--pink);
+}
+
+/* Dropdown container */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown content (hidden by default) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0; /* agar muncul di kanan ikon */
+    background-color: #fff;
+    min-width: 160px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    border-radius: 5px;
+    z-index: 1001;
+    top: calc(100% + 10px);
+}
+
+/* Links dalam dropdown */
+header .navbar .dropdown-content a {
+    padding: 10px 20px !important;
+    font-size: 1.6rem !important;
+    background-color: #e84393;
+    color: #fff;
+    padding: 15px 25px;
+    text-decoration: none;
+    display: block;
+    font-size: 1.2rem;
+    transition: background-color 0.3s ease;
+    border-radius: 5px;
+}
+
+header .navbar .dropdown-content a:hover {
+    background-color: #af346f; 
+    border-radius: 5px;
+    color: #fff;
+}
+
+
+
+/* Container utama */
+.content {
+    width: 100%;
+    max-width: 100%;
+    margin: 70px auto 50px; /* beri jarak dari header fixed */
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(232, 67, 147, 0.15);
+}
+
+/* Judul */
+.content h1 {
+    font-size: 4rem;
+    color: var(--pink);
+    margin-bottom: 40px;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* Styling tabel */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.6rem;
+    color: #333;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: center;
+}
+
+/* Header tabel */
+table thead tr {
+    background-color: var(--pink);
+    color: var(--light-pink);
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.7rem;
+}
+
+/* Baris isi tabel */
+table tbody tr {
+    border-bottom: 1px solid #eee;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: var(--light-pink);
+}
+
+table tbody tr:hover {
+    background-color: #fdd7e5;
+}
+
+/* Sel tabel */
+table th, table td {
+    padding: 12px 15px;
+}
+
+/* Harga dan Total pakai font monospace supaya rapi */
+.price-cell {
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--pink);
+    font-weight: 600;
+}
+
+
+
+/* Responsive untuk layar kecil */
+@media (max-width: 600px) {
+    .content {
+        margin: 80px 10px 30px;
+        padding: 20px;
+    }
+
+    table {
+        font-size: 1.4rem;
+    }
+
+    table thead {
+        display: none; /* sembunyikan header tabel untuk mobile */
+    }
+
+    table, tbody, tr, td {
+        display: block;
+        width: 100%;
+    }
+
+    tbody tr {
+        margin-bottom: 15px;
+        border-bottom: 2px solid var(--pink);
+    }
+
+    tbody tr td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tbody tr td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: 45%;
+        padding-left: 15px;
+        font-weight: 600;
+        color: var(--pink);
+        text-align: left;
+    }
+}
+
+
+
+@media (max-width: 600px) {
+  .container {
+    padding: 20px;
+    width: 90%;
+  }
+
+  header .navbar a {
+    font-size: 1.5rem;
+    padding: 0 1rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  p {
+    font-size: 1.3rem;
+  }
+
+  .nav-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-buttons .btn {
+    width: 100%;
+  }
+}

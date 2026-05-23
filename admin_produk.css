@@ -1,0 +1,239 @@
+:root {
+    --pink: #e84393;
+    --light-pink: #fce4ec;
+    --soft-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-decoration: none;
+}
+
+body {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: #fff;
+    padding: 1.3rem 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.2);
+}
+
+header .logo {
+    font-size: 1.9rem;
+    color: #333;
+    font-weight: bolder;
+}
+
+header .logo span {
+    color: var(--pink);
+}
+
+header .navbar a {
+    font-size: 1.2rem;
+    padding: 0 1.2rem;
+    color: #666;
+    transition: color 0.2s ease;
+}
+
+header .navbar a:hover {
+    color: var(--pink);
+}
+
+
+header .navbar a#cart-icon {
+    color: var(--pink);
+    font-size: 2rem;
+    margin-right: 15px;
+    transition: color 0.3s ease;
+}
+
+header .navbar a#cart-icon:hover{
+    color: #af346f;
+}
+
+/* Dropdown container */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown content (hidden by default) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0; /* agar muncul di kanan ikon */
+    background-color: #fff;
+    min-width: 160px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    border-radius: 5px;
+    z-index: 1001;
+    top: calc(100% + 10px);
+}
+
+/* Links dalam dropdown */
+header .navbar .dropdown-content a {
+    padding: 10px 20px;
+    font-size: 1.2rem ;
+    background-color: #e84393;
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    
+    transition: background-color 0.3s ease;
+    border-radius: 5px;
+}
+
+header .navbar .dropdown-content a:hover {
+    background-color: #af346f; 
+    border-radius: 5px;
+    color: #fff;
+}
+
+
+/* Konten utama */
+.content {
+    margin: 70px auto 50px;
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: var(--soft-shadow);
+    width: 100%;
+    max-width: 100%;
+}
+
+.content h1 {
+    font-size: 2.5rem;
+    color: var(--pink);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.content a {
+    display: inline-block;
+    background: var(--pink);
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    transition: background 0.3s ease;
+}
+
+.content a:hover {
+    background: #af346f;
+}
+
+/* Tabel */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: center;
+}
+
+table thead tr {
+    background: var(--pink);
+    color: var(--light-pink);
+    font-size: 1.2rem;
+}
+
+table tbody tr {
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s ease;
+}
+
+table tbody tr:nth-child(even) {
+    background: var(--light-pink);
+}
+
+table tbody tr:hover {
+    background: #fdd7e5;
+}
+
+/* Gambar produk */
+table img {
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Tombol Aksi */
+table td a {
+    color: var(--pink);
+    font-weight: 600;
+    margin: 0 5px;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .content {
+        padding: 20px;
+    }
+
+    table {
+        font-size: 1.3rem;
+    }
+
+    header .logo {
+        font-size: 2rem;
+    }
+
+    header .navbar a {
+        font-size: 1.4rem;
+        padding: 0 .8rem;
+    }
+}
+
+@media (max-width: 600px) {
+    table thead {
+        display: none;
+    }
+
+    table, table tbody, table tr, table td {
+        display: block;
+        width: 100%;
+    }
+
+    table tbody tr {
+        margin-bottom: 15px;
+        border-bottom: 2px solid var(--pink);
+    }
+
+    table tbody tr td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border: none;
+    }
+
+    table tbody tr td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: 45%;
+        font-weight: bold;
+        text-align: left;
+        color: var(--pink);
+    }
+}
